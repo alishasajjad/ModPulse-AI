@@ -12,33 +12,6 @@
 
 ---
 
-## Table of contents
-
-- [Introduction](#introduction)
-- [Key features](#key-features)
-- [Platform modules](#platform-modules)
-- [Tech stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project structure](#project-structure)
-- [Quick start](#quick-start)
-- [Environment setup](#environment-setup)
-- [Demo credentials & demo mode](#demo-credentials--demo-mode)
-- [API overview](#api-overview)
-- [WebSocket events](#websocket-events)
-- [Theme system](#theme-system)
-- [Docker](#docker)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Screenshots](#screenshots)
-- [Documentation](#documentation)
-- [Troubleshooting](#troubleshooting)
-- [FAQ](#faq)
-- [Future improvements](#future-improvements)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
 ## Introduction
 
 **ModPulse AI** is a full-stack moderation control plane built for Reddit communities, final-year projects (FYP), recruiter portfolios, and SaaS-style demos. It combines AI-assisted content scoring, live operational dashboards, and moderator workflows in a single glass-morphism UI.
@@ -461,20 +434,26 @@ Guide: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ---
 
-## Screenshots
+## 🚀 Live Demo / Devvit App
 
-Add captures under `docs/screenshots/` and reference them here:
+ModPulse AI is deployed as a Reddit Devvit application that integrates directly into Reddit moderator workflows.
 
-| Page | File |
-|------|------|
-| Landing | `docs/screenshots/landing.png` |
-| Dashboard | `docs/screenshots/dashboard.png` |
-| AI Moderation | `docs/screenshots/ai-moderation.png` |
-| Threat Detection + Raid Sim | `docs/screenshots/threat-detection.png` |
-| Reddit Sandbox | `docs/screenshots/reddit-sandbox.png` |
-| Moderator Copilot | `docs/screenshots/copilot.png` |
-| Analytics + Accuracy | `docs/screenshots/analytics.png` |
-| Dark / Light theme | `docs/screenshots/theme-toggle.png` |
+**Playtest / App Link:**  
+https://www.reddit.com/r/modpulse_saas_dev
+
+---
+
+## 📌 About the App
+
+ModPulse AI is an AI-powered Reddit moderation system designed to help moderators manage communities more efficiently. It detects toxic content in real time, identifies raid patterns, and provides AI-assisted moderation decisions.
+
+The system includes a full moderation dashboard with live analytics, moderation queues, threat detection, raid simulation, and an intelligent moderator copilot to automate and assist decision-making inside Reddit using Devvit.
+
+---
+
+## Demo Video
+
+- https://youtu.be/RcwOPWY-2e4
 
 ---
 
@@ -509,25 +488,6 @@ Add captures under `docs/screenshots/` and reference them here:
 
 ---
 
-## FAQ
-
-**Does ModPulse require paid AI APIs?**  
-No. Heuristic moderation works offline. Hugging Face offers a free tier for Toxic-BERT.
-
-**Is Google Perspective API used?**  
-No. ModPulse intentionally uses Hugging Face + heuristics only.
-
-**What port does the API use?**  
-**5000** by default (`PORT` in `backend/.env`).
-
-**Can I run without Reddit OAuth?**  
-Yes. Core dashboards, sandbox, and raid simulator work without Reddit connected.
-
-**What is `/api/os`?**  
-The **ModPulse OS** extension layer: raid simulator, sandbox, copilot chat, appeals, lockdown, reputation, timeline replay, accuracy metrics.
-
----
-
 ## Future improvements
 
 - Redis-backed caching for analytics aggregates  
@@ -559,7 +519,11 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## Contributors
 
-- **Project author** — ModPulse AI FYP / portfolio implementation  
+-Alisha Sajjad — Project Author & Full Stack Developer
+-Zarmeen Rasool — Project Author & Full Stack Developer
+
+Future contributors will appear in the GitHub contributors graph.
+
 - **Contributors** — see GitHub contributors graph after first contributions  
 
 ---
