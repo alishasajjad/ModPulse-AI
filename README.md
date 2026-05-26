@@ -519,8 +519,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## Contributors
 
--Alisha Sajjad — Project Author & Full Stack Developer
--Zarmeen Rasool — Project Author & Full Stack Developer
+- Alisha Sajjad — Project Author & Full Stack Developer
+- Zarmeen Rasool — Project Author & Full Stack Developer
 
 Future contributors will appear in the GitHub contributors graph.
 
