@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ModPulse AI — Moderator Command Center</title>
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --card: #12121a;
+        --reddit: #ff4500;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: radial-gradient(ellipse at top, #1a0a00 0%, var(--bg) 55%);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 1.5rem;
+      }
+      .shell { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+      .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255, 69, 0, 0.25);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      .badge {
+        display: inline-block;
+        background: rgba(255, 69, 0, 0.15);
+        color: var(--reddit);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      ul { list-style: none; }
+      li {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        font-size: 0.9rem;
+      }
+      li:last-child { border: none; }
+      .btn {
+        display: inline-block;
+        margin-top: 1rem;
+        background: var(--reddit);
+        color: #fff;
+        text-decoration: none;
+        padding: 0.65rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .btn:hover { filter: brightness(1.1); }
+      #status { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <span class="badge">Reddit Devvit · ModPulse AI</span>
+      <h1>Moderator Command Center</h1>
+      <p class="sub">Real-time AI moderation for your subreddit</p>
+
+      <div class="card">
+        <strong>Live capabilities</strong>
+        <ul>
+          <li>Comment &amp; post ingestion with toxicity analysis</li>
+          <li>Spam and raid detection from live activity</li>
+          <li>Moderator copilot recommendations</li>
+          <li>Threat alerts pushed to your dashboard</li>
+          <li>Community sentiment and analytics</li>
+        </ul>
+        <a class="btn" id="open-dashboard" href="#" target="_blank" rel="noopener">
+          Open full ModPulse dashboard →
+        </a>
+        <p id="status">Connecting to ModPulse backend…</p>
+      </div>
+
+      <div class="card">
+        <strong>Install checklist</strong>
+        <ul>
+          <li>1. Install this app on your subreddit via Reddit Developer Platform</li>
+          <li>2. Ensure ModPulse backend is reachable from Devvit HTTP allowlist</li>
+          <li>3. Set <code>DEVVIT_API_KEY</code> on backend and Devvit secrets</li>
+          <li>4. Moderators use menu → Open ModPulse Dashboard</li>
+        </ul>
+      </div>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search)
+      const sub = params.get('subreddit') || 'all'
+      const base = params.get('api') || 'http://localhost:5173'
+      const link = document.getElementById('open-dashboard')
+      link.href = base + (sub !== 'all' ? '?subreddit=' + encodeURIComponent(sub) : '')
+      document.getElementById('status').textContent = 'Dashboard: ' + link.href
+    </script>
+  </body>
+</html>

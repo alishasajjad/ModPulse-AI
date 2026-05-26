@@ -1,0 +1,5 @@
+process.env.NODE_ENV = 'test'
+process.env.AUTH_DISABLED = 'true'
+process.env.JWT_ACCESS_SECRET = 'test-access-secret'
+process.env.JWT_REFRESH_SECRET = 'test-refresh-secret'
+process.env.SEED_ON_STARTUP = 'false'

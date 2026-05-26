@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-pulse-black: #000000;
+  --color-pulse-void: #050505;
+  --color-pulse-surface: #0a0a0a;
+  --color-pulse-elevated: #111111;
+  --color-pulse-card: #141414;
+  --color-pulse-border: #1f1f1f;
+  --color-pulse-muted: #2a2a2a;
+  --color-pulse-gray: #6b7280;
+  --color-pulse-silver: #9ca3af;
+  --color-pulse-white: #ffffff;
+  --color-pulse-frost: #f3f4f6;
+
+  --color-reddit: #ff4500;
+  --color-reddit-light: #ff5722;
+  --color-reddit-dark: #cc3700;
+  --color-reddit-glow: rgba(255, 69, 0, 0.45);
+  --color-reddit-soft: rgba(255, 69, 0, 0.12);
+
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-glow-reddit: 0 0 24px var(--color-reddit-glow);
+  --shadow-glow-subtle: 0 0 40px rgba(255, 69, 0, 0.08);
+
+  --animate-fade-in: fade-in 0.4s ease-out forwards;
+  --animate-slide-up: slide-up 0.45s ease-out forwards;
+  --animate-pulse-glow: pulse-glow 2.5s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+
+  --breakpoint-xs: 475px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(255, 69, 0, 0.35);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.light {
+    --color-pulse-black: #f8fafc;
+    --color-pulse-void: #f1f5f9;
+    --color-pulse-surface: #ffffff;
+    --color-pulse-elevated: #f8fafc;
+    --color-pulse-card: #ffffff;
+    --color-pulse-border: #e2e8f0;
+    --color-pulse-muted: #cbd5e1;
+    --color-pulse-gray: #64748b;
+    --color-pulse-silver: #475569;
+    --color-pulse-white: #0f172a;
+    --color-pulse-frost: #0f172a;
+  }
+
+  html.light body {
+    @apply bg-pulse-frost text-pulse-white;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 69, 0, 0.06), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 69, 0, 0.03), transparent);
+  }
+
+  html.light .glass-card {
+    @apply border-pulse-border/80 bg-pulse-card/90;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  html.light .gradient-mesh {
+    background:
+      radial-gradient(at 0% 0%, rgba(255, 69, 0, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(255, 87, 34, 0.05) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(255, 69, 0, 0.04) 0px, transparent 50%);
+  }
+
+  html.light .skeleton-shimmer {
+    background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
+    background-size: 200% 100%;
+  }
+
+  body {
+    @apply m-0 min-h-svh bg-pulse-black font-sans text-pulse-white antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 69, 0, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 69, 0, 0.04), transparent);
+  }
+
+  #root {
+    @apply min-h-svh w-full;
+  }
+
+  ::selection {
+    @apply bg-reddit/30 text-pulse-white;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.06] bg-pulse-card/60 backdrop-blur-xl;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .glass-card-hover:hover {
+    @apply border-reddit/20 bg-pulse-card/80;
+    box-shadow: var(--shadow-glass), var(--shadow-glow-subtle);
+  }
+
+  .gradient-reddit {
+    background: linear-gradient(135deg, #ff4500 0%, #ff5722 50%, #cc3700 100%);
+  }
+
+  .gradient-mesh {
+    background:
+      radial-gradient(at 0% 0%, rgba(255, 69, 0, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(255, 87, 34, 0.08) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(255, 69, 0, 0.05) 0px, transparent 50%);
+  }
+
+  .glow-reddit {
+    box-shadow: var(--shadow-glow-reddit);
+  }
+
+  .shadow-glow-subtle {
+    box-shadow: var(--shadow-glow-subtle);
+  }
+
+  .glow-reddit-text {
+    text-shadow: 0 0 24px var(--color-reddit-glow);
+  }
+
+  .text-gradient-reddit {
+    @apply bg-gradient-to-r from-reddit via-reddit-light to-reddit bg-clip-text text-transparent;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2a transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-pulse-muted;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-pulse-gray;
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      #141414 0%,
+      #1f1f1f 50%,
+      #141414 100%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .page-enter {
+    animation: var(--animate-fade-in);
+  }
+
+  .stagger-children > * {
+    animation: var(--animate-slide-up);
+    animation-fill-mode: both;
+  }
+
+  .stagger-children > *:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+  .stagger-children > *:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .stagger-children > *:nth-child(3) {
+    animation-delay: 0.15s;
+  }
+  .stagger-children > *:nth-child(4) {
+    animation-delay: 0.2s;
+  }
+}
